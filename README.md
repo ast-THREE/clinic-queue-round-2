@@ -12,7 +12,7 @@ npm start
 ```
 
 - Open [Registration and doctor console](http://localhost:3000/) to add a patient with a name and mobile number.
-- Open [Waiting-room display](http://localhost:3000/display/) in another tab. Enable sound on that screen if you want a chime.
+- Open [Waiting-room display](http://localhost:3000/display/) in another tab. Select **Enable sound** on that screen to hear a chime and spoken appointment number.
 - Click **Call** on a waiting appointment. Both screens update with the same appointment number. Click **Complete** before calling the next patient.
 
 The server creates `Data/appointments.json` on the first registration. Restarting the server or refreshing the display keeps the latest call. The data directory is ignored by Git. Use fictional details when demonstrating the application.
@@ -24,7 +24,7 @@ Set `PORT` to change the default port. Set `DATA_DIR` to choose a different data
 1. The registration form sends the patient’s details to the Express API, which checks the name and mobile number. KSchema generates the appointment number and saves the record with the status **Waiting**.
 2. The doctor console reads the records and renders the queue. The server allows **Waiting → Called → Completed**, with one active call at a time. It saves the status before notifying displays.
 3. The display reads its initial state from the API and refreshes when it gets a WebSocket message. It checks the API periodically if the socket is disconnected. The display receives the appointment number, name, status, and call time. The phone number stays in the doctor API.
-4. The chime is opt-in on each display. A new call plays it once. Opening or reloading the display restores the current appointment quietly.
+4. Sound is opt-in on each display. A new call plays one chime and then announces the appointment number on devices with an English browser voice. The name stays on screen. Opening or reloading the display restores the current appointment quietly.
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -48,7 +48,7 @@ The project runs as a single Node.js process with JSON file storage. The staff A
 | [JSON to DOM Provider](https://github.com/keshavsoft/json-to-dom-provider/tree/c596bf7d1164337e59209d83b6f1b46eb930d914) | Shared browser HTTP adapter for both screens. The pinned source is served locally. |
 | [WS Primitive Bindings](https://github.com/keshavsoft/ws-primitive-bindings/tree/1fde741aa49a66f0380f89b2930132b013048e3b) | Handles socket lifecycle and display messages in the browser. The pinned browser build is served locally. |
 
-[Express](https://expressjs.com/) comes from the KSchema CLI template and serves the pages and API. [ws](https://github.com/websockets/ws) provides the Node.js WebSocket server. The browser uses native Web Audio for the chime. The pages use HTML, CSS, and JavaScript.
+[Express](https://expressjs.com/) comes from the KSchema CLI template and serves the pages and API. [ws](https://github.com/websockets/ws) provides the Node.js WebSocket server. The browser uses Web Audio for the chime and [Speech Synthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) for the announcement. Both are built-in browser APIs. The pages use HTML, CSS, and JavaScript.
 
 ## Verification
 
