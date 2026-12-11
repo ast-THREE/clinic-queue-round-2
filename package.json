@@ -1,0 +1,22 @@
+{
+  "name": "clinic-queue-round-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Appointment registration and waiting-room display for the KeshavSoft practical assessment.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@keshavsoft/kschema": "1.18.1",
+    "dom-table-events": "1.1.0",
+    "express": "5.2.1",
+    "json-to-dom-form": "1.13.3",
+    "json-to-dom-table": "21.1.4",
+    "ws": "8.23.2"
+  }
+}
