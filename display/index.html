@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Waiting room | Clinic Queue</title>
+  <link rel="stylesheet" href="./display.css">
+  <script type="module" src="./display.js"></script>
+  <link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="../" aria-label="Clinic Queue staff dashboard">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Clinic Queue
+      </a>
+      <p class="connection" id="connection" data-state="connecting">Connecting</p>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <p class="demo-notice"><strong>Browser demo.</strong> Open both screens in the same browser to see updates. Use fictional patient details.</p>
+    <div class="page-intro">
+      <h1>Waiting room</h1>
+      <p>Watch this screen for your appointment number.</p>
+    </div>
+
+    <section class="appointment" id="appointment" data-state="idle" aria-label="Latest appointment" aria-live="polite" aria-atomic="true">
+      <div class="ticket">
+        <p>Appointment number</p>
+        <span class="ticket-number" id="ticket-number">—</span>
+      </div>
+      <div class="patient">
+        <p class="appointment-status" id="appointment-status">Checking queue</p>
+        <h2 id="patient-name">Please wait</h2>
+        <p class="next-step" id="next-step">Checking for the latest appointment.</p>
+      </div>
+    </section>
+
+    <p class="connection-note" id="connection-note" role="status" hidden>Updates are temporarily unavailable. This screen will reconnect automatically.</p>
+
+    <footer class="display-actions">
+      <button class="sound-control" id="sound-control" type="button" aria-pressed="false">
+        <span class="sound-symbol" aria-hidden="true">♫</span>
+        <span id="sound-label">Enable sound</span>
+      </button>
+      <a class="staff-link" href="../">Staff dashboard <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

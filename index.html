@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d5b52">
+  <title>Clinic Queue | Registration and doctor</title>
+  <link rel="stylesheet" href="./doctor.css">
+  <script type="module" src="./doctor.js"></script>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="wrap masthead-content">
+      <a class="brand" href="./" aria-label="Clinic Queue home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        Clinic Queue
+      </a>
+      <a class="display-link" href="./display/" target="_blank" rel="noopener">
+        Waiting-room display <span aria-hidden="true">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="demo-notice"><strong>Browser demo.</strong> Open both screens in the same browser to see updates. Use fictional patient details. <a href="https://github.com/ast-THREE/clinic-queue-round-2">View the Node.js source</a>.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Registration &amp; doctor</p>
+        <h1 id="page-title">Appointment queue</h1>
+        <p class="intro-description">Register patients, call them in, and complete their visits.</p>
+      </div>
+      <p id="active-appointment" class="current-call" aria-live="polite">
+        <span class="current-label">Currently called</span>
+        <span id="active-label" class="current-value">Loading queue…</span>
+      </p>
+    </section>
+
+    <dl class="queue-stats" aria-label="Queue totals">
+      <div class="stat"><dt><span class="stat-dot waiting-dot" aria-hidden="true"></span>Waiting</dt><dd id="waiting-count">—</dd></div>
+      <div class="stat"><dt><span class="stat-dot called-dot" aria-hidden="true"></span>Called</dt><dd id="called-count">—</dd></div>
+      <div class="stat"><dt><span class="stat-dot completed-dot" aria-hidden="true"></span>Completed</dt><dd id="completed-count">—</dd></div>
+    </dl>
+
+    <div class="workspace">
+      <section class="panel registration" aria-labelledby="registration-title">
+        <div class="panel-heading">
+          <h2 id="registration-title">Register a patient</h2>
+          <p>An appointment number is assigned when you register.</p>
+        </div>
+        <div id="registration-form"></div>
+        <p id="registration-feedback" class="feedback" role="status"></p>
+      </section>
+
+      <section class="panel appointments" aria-labelledby="queue-title">
+        <div class="panel-heading queue-heading">
+          <div>
+            <h2 id="queue-title">Appointments</h2>
+            <p id="queue-description">Call a waiting patient when the doctor is ready.</p>
+          </div>
+          <button id="refresh-queue" class="button button-secondary" type="button">Refresh</button>
+        </div>
+        <p id="queue-feedback" class="feedback" role="status"></p>
+        <div id="queue-table" class="table-scroll" role="region" aria-label="Appointment list" tabindex="0" hidden></div>
+        <div id="queue-empty" class="empty-state">
+          <strong id="empty-title">Loading appointments…</strong>
+          <span id="empty-message"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

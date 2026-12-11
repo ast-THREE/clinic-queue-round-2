@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light;
+  --ink: #142b27;
+  --muted: #4b6660;
+  --teal: #0d5b52;
+  --teal-dark: #09443d;
+  --paper: #f7f7f0;
+  --panel: #fffefa;
+  --line: #d5e3dc;
+  --mint: #e6f2ea;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+p, h1, h2 { margin: 0; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.shell {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+  min-height: 4.65rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 2.1rem;
+  aspect-ratio: 1;
+  border-radius: .65rem;
+  background: var(--teal);
+  position: relative;
+  flex: none;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .9rem;
+  height: .26rem;
+  border-radius: .15rem;
+  background: white;
+  transform: translate(-50%, -50%);
+}
+
+.brand-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .38rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.connection::before {
+  content: "";
+  width: .48rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #68867d;
+}
+
+.connection[data-state="live"] { background: var(--mint); color: var(--teal-dark); }
+.connection[data-state="live"]::before { background: #19795e; }
+.connection[data-state="offline"] { background: #fff2de; border-color: #efdebf; color: #79500e; }
+.connection[data-state="offline"]::before { background: #a76c15; }
+
+.page { padding-block: clamp(2.35rem, 6vw, 5rem) 2rem; }
+
+.page-intro {
+  display: grid;
+  gap: .65rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.page-intro h1 {
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
+  letter-spacing: -.055em;
+  font-weight: 750;
+  line-height: 1.04;
+}
+
+.page-intro p,
+.next-step {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+  min-height: clamp(18rem, 31vw, 26rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.45rem;
+  background: var(--panel);
+  box-shadow: 0 .8rem 2.5rem #113a2c12;
+}
+
+.ticket, .patient {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.3rem, 4vw, 3rem);
+}
+
+.ticket {
+  align-items: center;
+  gap: .6rem;
+  text-align: center;
+  color: #f8fff9;
+  background: linear-gradient(145deg, #176559, var(--teal-dark));
+}
+
+.ticket p {
+  color: #e0f3e9;
+  font-size: clamp(.78rem, 1.3vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.ticket-number {
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 1;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+}
+
+.patient { align-items: flex-start; gap: 1rem; }
+
+.appointment-status {
+  background: var(--mint);
+  color: var(--teal-dark);
+  padding: .42rem .75rem;
+  border-radius: 99rem;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.appointment[data-state="completed"] .appointment-status,
+.appointment[data-state="idle"] .appointment-status {
+  background: #edf1ed;
+  color: #455f56;
+}
+
+.patient h2 {
+  font-size: clamp(1.95rem, 4.35vw, 4.1rem);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+}
+
+.connection-note {
+  margin-top: 1rem;
+  color: #79500e;
+  line-height: 1.45;
+  font-size: .95rem;
+}
+
+.display-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+
+.sound-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .52rem;
+  padding: .63rem .85rem;
+  min-height: 2.75rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--teal-dark);
+  border-radius: .65rem;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sound-control:hover, .sound-control[aria-pressed="true"] { background: var(--mint); }
+.sound-symbol { font-size: 1.15em; }
+.staff-link { font-size: .9rem; font-weight: 650; color: var(--muted); text-underline-offset: .2rem; }
+.staff-link:hover { color: var(--teal-dark); }
+:focus-visible { outline: 3px solid #187e6e; outline-offset: 3px; }
+
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 2rem); }
+  .header-content { min-height: 3.75rem; }
+  .appointment { grid-template-columns: 1fr; min-height: initial; }
+  .ticket, .patient { gap: .7rem; }
+  .ticket { min-height: 9rem; }
+  .patient { min-height: 10.25rem; }
+  .ticket-number { font-size: clamp(3rem, 14vw, 5rem); }
+}

@@ -1,0 +1,17 @@
+.demo-notice {
+  margin: 1rem auto 0;
+  max-width: 1120px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #c9dcd4;
+  border-radius: 0.55rem;
+  background: #e8f2ed;
+  color: #254b41;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.demo-notice a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.16em;
+}
