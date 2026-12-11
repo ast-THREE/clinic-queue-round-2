@@ -1,4 +1,5 @@
 import { createDataProvider, subscribeToQueueChanges } from "../vendor/data-provider-demo.js";
+import { announceAppointment, stopAnnouncement, supportsSpeech } from "./announcement.js";
 
 const appointmentPanel = document.querySelector("#appointment");
 const ticketNumber = document.querySelector("#ticket-number");
@@ -45,8 +46,11 @@ function renderAppointment(appointment) {
   if (hasLoadedSnapshot && lastSnapshot === snapshot) return;
 
   const currentCall = appointment ? `${appointment.id}:${appointment.calledAt}` : null;
-  if (hasLoadedSnapshot && soundEnabled && appointment?.status === "Called" && currentCall !== lastCall) {
+  if (appointment?.status !== "Called") {
+    stopAnnouncement();
+  } else if (hasLoadedSnapshot && soundEnabled && currentCall !== lastCall) {
     playChime();
+    announceAppointment(appointment.id);
   }
 
   hasLoadedSnapshot = true;
@@ -114,15 +118,18 @@ async function refresh() {
 soundControl.addEventListener("click", async () => {
   if (soundEnabled) {
     soundEnabled = false;
+    stopAnnouncement();
   } else {
     try {
       audioContext ??= new AudioContext();
       await audioContext.resume();
-      soundEnabled = true;
     } catch {
-      soundLabel.textContent = "Sound unavailable";
-      return;
+      if (!supportsSpeech()) {
+        soundLabel.textContent = "Sound unavailable";
+        return;
+      }
     }
+    soundEnabled = true;
   }
 
   soundLabel.textContent = soundEnabled ? "Sound on" : "Enable sound";
