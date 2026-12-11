@@ -1,6 +1,6 @@
 import { createDataProvider } from "/vendor/provider.js";
 import { bindWs, unbindWs } from "/vendor/ws-bindings.js";
-import { announceAppointment, stopAnnouncement } from "./announcement.js";
+import { announceAppointment, stopAnnouncement } from "./announcement.js?v=recorded-voice-1";
 
 const appointmentPanel = document.querySelector("#appointment");
 const ticketNumber = document.querySelector("#ticket-number");
