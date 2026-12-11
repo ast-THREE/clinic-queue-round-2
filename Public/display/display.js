@@ -1,6 +1,6 @@
 import { createDataProvider } from "/vendor/provider.js";
 import { bindWs, unbindWs } from "/vendor/ws-bindings.js";
-import { announceAppointment, stopAnnouncement, supportsSpeech } from "./announcement.js";
+import { announceAppointment, stopAnnouncement } from "./announcement.js";
 
 const appointmentPanel = document.querySelector("#appointment");
 const ticketNumber = document.querySelector("#ticket-number");
@@ -59,7 +59,7 @@ function renderAppointment(appointment) {
     stopAnnouncement();
   } else if (hasLoadedSnapshot && soundEnabled && currentCall !== lastCall) {
     playChime();
-    announceAppointment(appointment.id);
+    void announceAppointment(audioContext, appointment.id);
   }
 
   hasLoadedSnapshot = true;
@@ -155,10 +155,8 @@ soundControl.addEventListener("click", async () => {
       audioContext ??= new AudioContext();
       await audioContext.resume();
     } catch {
-      if (!supportsSpeech()) {
-        soundLabel.textContent = "Sound unavailable";
-        return;
-      }
+      soundLabel.textContent = "Sound unavailable";
+      return;
     }
     soundEnabled = true;
   }
