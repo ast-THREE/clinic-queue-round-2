@@ -1,6 +1,16 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.demo-footer {
+  margin-top: auto;
+  padding-bottom: 1.25rem;
+}
+
 .demo-notice {
-  margin: 1rem auto 0;
-  max-width: 1120px;
+  margin: 0;
   padding: 0.7rem 1rem;
   border: 1px solid #c9dcd4;
   border-radius: 0.55rem;
